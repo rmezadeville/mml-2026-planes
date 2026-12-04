@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maratón de Valencia 2026 · Cesar Crispin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --forest:#1F3A2C; --beet:#97294A; --beet-bright:#B83159;
+  --oat:#E3D8BF; --bone:#F4F0E6; --carbon:#181612; --surface:#FFFFFF;
+  --carbon-60:rgba(24,22,18,.6); --carbon-38:rgba(24,22,18,.38); --carbon-15:rgba(24,22,18,.15);
+  --row-line:rgba(24,22,18,.06);
+  --tag-down-bg:rgba(143,177,75,.18); --tag-down-text:#3E5A20;
+  --tag-up-bg:rgba(184,49,89,.14); --tag-up-text:#7C2140;
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --body:"Hanken Grotesk",system-ui,sans-serif;
+  --mono:"Space Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --forest:#6FA07D; --beet:#E8859E; --beet-bright:#D4536E;
+    --oat:#26201A; --bone:#171310; --carbon:#F1ECE1; --surface:#1E1913;
+    --carbon-60:rgba(241,236,225,.62); --carbon-38:rgba(241,236,225,.4); --carbon-15:rgba(241,236,225,.14);
+    --row-line:rgba(241,236,225,.08);
+    --tag-down-bg:rgba(143,177,75,.22); --tag-down-text:#B9DE8E;
+    --tag-up-bg:rgba(184,49,89,.26); --tag-up-text:#F2A8BB;
+  }
+}
+:root[data-theme="dark"]{
+  --forest:#6FA07D; --beet:#E8859E; --beet-bright:#D4536E;
+  --oat:#26201A; --bone:#171310; --carbon:#F1ECE1; --surface:#1E1913;
+  --carbon-60:rgba(241,236,225,.62); --carbon-38:rgba(241,236,225,.4); --carbon-15:rgba(241,236,225,.14);
+  --row-line:rgba(241,236,225,.08);
+  --tag-down-bg:rgba(143,177,75,.22); --tag-down-text:#B9DE8E;
+  --tag-up-bg:rgba(184,49,89,.26); --tag-up-text:#F2A8BB;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--body);background:var(--bone);color:var(--carbon);line-height:1.5;-webkit-font-smoothing:antialiased;}
+.mono{font-family:var(--mono)}
+.ey{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--carbon-60);}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.02;letter-spacing:-.02em;margin:0;text-wrap:balance}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+:focus-visible{outline:2.5px solid var(--beet-bright);outline-offset:2px;border-radius:2px}
+
+.wrap{max-width:760px;margin:0 auto;padding:28px 20px 80px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-weight:800;font-size:clamp(24px,4vw,34px);letter-spacing:-.03em;line-height:.95}
+.brand span{color:var(--beet)}
+.brand small{display:block;font-family:var(--body);font-weight:500;font-size:12.5px;letter-spacing:.02em;color:var(--carbon-60);margin-top:6px}
+.meta{text-align:right;font-family:var(--mono);font-size:10.5px;color:var(--carbon-60);line-height:1.6}
+
+.head-card{background:var(--surface);border:1px solid var(--carbon-15);border-radius:16px;padding:20px 22px;margin-bottom:16px}
+.hc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.hc-name{font-size:clamp(22px,3vw,28px)}
+.hc-role{font-family:var(--mono);font-size:11px;color:var(--carbon-60);margin-top:4px;line-height:1.5}
+
+.planpick{display:flex;gap:6px;background:var(--oat);border-radius:10px;padding:4px}
+.pbtn{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;padding:8px 16px;border-radius:7px;color:var(--carbon-60)}
+.pbtn.active{background:var(--forest);color:var(--bone)}
+
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:18px}
+.kcell{background:var(--bone);border-radius:12px;padding:12px 14px}
+.kcell .l{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--carbon-60)}
+.kcell .v{font-family:var(--display);font-weight:700;font-size:26px;line-height:1.05;margin-top:5px;font-variant-numeric:tabular-nums}
+.kcell .s{font-family:var(--mono);font-size:10.5px;color:var(--carbon-60);margin-top:2px}
+
+.elevwrap{background:var(--surface);border:1px solid var(--carbon-15);border-radius:16px;padding:18px 20px;margin-bottom:16px}
+.elevwrap .ey{color:var(--forest);display:block;margin-bottom:8px}
+
+.tblwrap{background:var(--surface);border:1px solid var(--carbon-15);border-radius:16px;padding:6px 0;overflow-x:auto}
+.tbl-toolbar{display:flex;justify-content:space-between;align-items:center;padding:12px 16px 8px}
+.planpick.sm{padding:3px;background:var(--bone)}
+.planpick.sm .pbtn{padding:6px 12px;font-size:10.5px}
+table{width:100%;border-collapse:collapse;min-width:460px}
+thead th{text-align:left;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--carbon-60);padding:10px 16px;border-bottom:1px solid var(--carbon-15);position:sticky;top:0;background:var(--surface)}
+tbody td{padding:8px 16px;font-size:13px;border-bottom:1px solid var(--row-line);font-variant-numeric:tabular-nums}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:var(--bone)}
+.num{font-family:var(--mono)}
+.grade-tag{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:10.5px;padding:2px 8px;border-radius:20px}
+.grade-down{background:var(--tag-down-bg);color:var(--tag-down-text)}
+.grade-up{background:var(--tag-up-bg);color:var(--tag-up-text)}
+.grade-flat{background:var(--oat);color:var(--carbon-60)}
+.note{font-family:var(--mono);font-size:10.5px;color:var(--carbon-38);margin-top:14px;line-height:1.6}
+
+.sec{background:var(--surface);border:1px solid var(--carbon-15);border-radius:16px;padding:18px 20px;margin-top:16px}
+.sec h3{font-size:18px;margin-bottom:10px}
+.sec ul{margin:6px 0 0;padding-left:18px;font-size:13.5px}
+.sec li{margin:4px 0}
+.sec p{font-size:13.5px;margin:6px 0}
+.tag-warn{display:inline-block;font-family:var(--mono);font-size:10px;padding:2px 8px;border-radius:20px;background:var(--oat);color:var(--carbon);border:1px dashed var(--carbon-38);margin-left:6px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-family:var(--mono);font-size:10.5px;color:var(--carbon-60);margin-top:6px}
+.hl td{background:var(--oat)}
+.cmp td:first-child,.cmp th:first-child{white-space:nowrap}
+</style></head>
+<body><div class="wrap">
+<div class="top">
+ <div class="brand">Maratón de Valencia <span>2026</span><small>Tu plan de carrera — Plan A / B / C</small></div>
+ <div class="meta">Dom 6 dic 2026 · 42.195 km<br>Salida 8:35 u 8:45 según tu ola (confirmar)<br>Circuito plano, nivel del mar (~50 m de desnivel)</div>
+</div>
+<main id="stage"></main>
+<div class="sec"><h3>Reglas de decisión</h3>
+<ul>
+<li><b>Km 1-5:</b> 4:33 aunque te sientas lento. Hay olas y aglomeración; el tiempo se pierde en la ruta, no se gana aquí.</li>
+<li><b>Pulso:</b> a 4:30 tu pulso en ritmo de maratón suele estar entre 155 y 170. Si pasa de ~172 antes del km 25, baja a Plan B.</li>
+<li><b>Km 21:</b> si cruzas después de 1:36:00 o hay viento fuerte, pasas a Plan B. No recuperes tiempo.</li>
+<li><b>No aceleres antes del km 30.</b> Si sobra gasolina, desde el km 36 sueltas.</li>
+<li><b>Viento:</b> agrúpate detrás de otros corredores; con viento en contra, mantén esfuerzo, no ritmo.</li></ul></div>
+<div class="sec"><h3>Antes de la salida</h3>
+<ul>
+<li>Recoge el dorsal en la Expo antes del sábado 5-dic a las 19:00.</li>
+<li>Sábado: shakeout de 5 km suave. Domingo: calienta 10-15 min trotando y 3-4 progresivos cortos.</li>
+<li>Revisa AEMET el sábado: el riesgo en Valencia es el viento más que el calor (histórico ~7-9 °C a la salida, ~16 °C al final).</li>
+</ul></div>
+</div>
+<script>
+const A = {"name": "Cesar Crispin", "race_role": "Valencia · domingo 6-dic-2026. Plan A: sub 3:10 (4:30/km, ~95% de tu umbral 4:17), salida controlada y sin acelerar antes del km 30. Plan B y Plan C son los respaldos si la mañana no acompaña (viento, calor, pulso alto).", "plan_a": {"splits": [{"km_start": 0, "km_end": 1, "dist": 1, "pace_s": 273, "dur_s": 273}, {"km_start": 1, "km_end": 2, "dist": 1, "pace_s": 273, "dur_s": 273}, {"km_start": 2, "km_end": 3, "dist": 1, "pace_s": 273, "dur_s": 273}, {"km_start": 3, "km_end": 4, "dist": 1, "pace_s": 273, "dur_s": 273}, {"km_start": 4, "km_end": 5, "dist": 1, "pace_s": 273, "dur_s": 273}, {"km_start": 5, "km_end": 6, "dist": 1, "pace_s": 270, "dur_s": 270}, {"km_start": 6, "km_end": 7, "dist": 1, "pace_s": 270, "dur_s": 270}, {"km_start": 7, "km_end": 8, "dist": 1, "pace_s": 270, "dur_s": 270}, {"km_start": 8, "km_end": 9, "dist": 1, "pace_s": 270, "dur_s": 270}, {"km_start": 9, "km_end": 10, "dist": 1, "pace_s": 270, "dur_s": 270}, {"km_start": 10, "km_end": 11, "dist": 1, "pace_s": 270, "dur_s": 270}, {"km_start": 11, "km_end": 12, "dist": 1, "pace_s": 270, "dur_s": 270}, {"km_start": 12, "km_end": 13, "dist": 1, "pace_s": 270, "dur_s": 270}, {"km_start": 13, "km_end": 14, "dist": 1, "pace_s": 270, "dur_s": 270}, {"km_start": 14, "km_end": 15, "dist": 1, "pace_s": 270, "dur_s": 270}, {"km_start": 15, "km_end": 16, "dist": 1, "pace_s": 270, "dur_s": 270}, {"km_start": 16, "km_end": 17, "dist": 1, "pace_s": 270, "dur_s": 270}, {"km_start": 17, "km_end": 18, "dist": 1, "pace_s": 270, "dur_s": 270}, {"km_start": 18, "km_end": 19, "dist": 1, "pace_s": 270, "dur_s": 270}, {"km_start": 19, "km_end": 20, "dist": 1, "pace_s": 270, "dur_s": 270}, {"km_start": 20, "km_end": 21, "dist": 1, "pace_s": 270, "dur_s": 270}, {"km_start": 21, "km_end": 22, "dist": 1, "pace_s": 270, "dur_s": 270}, {"km_start": 22, "km_end": 23, "dist": 1, "pace_s": 270, "dur_s": 270}, {"km_start": 23, "km_end": 24, "dist": 1, "pace_s": 270, "dur_s": 270}, {"km_start": 24, "km_end": 25, "dist": 1, "pace_s": 270, "dur_s": 270}, {"km_start": 25, "km_end": 26, "dist": 1, "pace_s": 270, "dur_s": 270}, {"km_start": 26, "km_end": 27, "dist": 1, "pace_s": 270, "dur_s": 270}, {"km_start": 27, "km_end": 28, "dist": 1, "pace_s": 270, "dur_s": 270}, {"km_start": 28, "km_end": 29, "dist": 1, "pace_s": 270, "dur_s": 270}, {"km_start": 29, "km_end": 30, "dist": 1, "pace_s": 270, "dur_s": 270}, {"km_start": 30, "km_end": 31, "dist": 1, "pace_s": 269, "dur_s": 269}, {"km_start": 31, "km_end": 32, "dist": 1, "pace_s": 269, "dur_s": 269}, {"km_start": 32, "km_end": 33, "dist": 1, "pace_s": 269, "dur_s": 269}, {"km_start": 33, "km_end": 34, "dist": 1, "pace_s": 269, "dur_s": 269}, {"km_start": 34, "km_end": 35, "dist": 1, "pace_s": 269, "dur_s": 269}, {"km_start": 35, "km_end": 36, "dist": 1, "pace_s": 267, "dur_s": 267}, {"km_start": 36, "km_end": 37, "dist": 1, "pace_s": 267, "dur_s": 267}, {"km_start": 37, "km_end": 38, "dist": 1, "pace_s": 267, "dur_s": 267}, {"km_start": 38, "km_end": 39, "dist": 1, "pace_s": 267, "dur_s": 267}, {"km_start": 39, "km_end": 40, "dist": 1, "pace_s": 267, "dur_s": 267}, {"km_start": 40, "km_end": 41, "dist": 1, "pace_s": 267, "dur_s": 267}, {"km_start": 41, "km_end": 42, "dist": 1, "pace_s": 267, "dur_s": 267}, {"km_start": 42, "km_end": 42.195, "dist": 0.19500000000000028, "pace_s": 267, "dur_s": 52.1}], "total_s": 11381.1, "total_fmt": "3:09:41", "avg_pace": "4:30"}, "plan_b": {"splits": [{"km_start": 0, "km_end": 1, "dist": 1, "pace_s": 275.5, "dur_s": 275.5}, {"km_start": 1, "km_end": 2, "dist": 1, "pace_s": 275.5, "dur_s": 275.5}, {"km_start": 2, "km_end": 3, "dist": 1, "pace_s": 275.5, "dur_s": 275.5}, {"km_start": 3, "km_end": 4, "dist": 1, "pace_s": 275.5, "dur_s": 275.5}, {"km_start": 4, "km_end": 5, "dist": 1, "pace_s": 275.5, "dur_s": 275.5}, {"km_start": 5, "km_end": 6, "dist": 1, "pace_s": 275.5, "dur_s": 275.5}, {"km_start": 6, "km_end": 7, "dist": 1, "pace_s": 275.5, "dur_s": 275.5}, {"km_start": 7, "km_end": 8, "dist": 1, "pace_s": 275.5, "dur_s": 275.5}, {"km_start": 8, "km_end": 9, "dist": 1, "pace_s": 275.5, "dur_s": 275.5}, {"km_start": 9, "km_end": 10, "dist": 1, "pace_s": 275.5, "dur_s": 275.5}, {"km_start": 10, "km_end": 11, "dist": 1, "pace_s": 274, "dur_s": 274}, {"km_start": 11, "km_end": 12, "dist": 1, "pace_s": 274, "dur_s": 274}, {"km_start": 12, "km_end": 13, "dist": 1, "pace_s": 274, "dur_s": 274}, {"km_start": 13, "km_end": 14, "dist": 1, "pace_s": 274, "dur_s": 274}, {"km_start": 14, "km_end": 15, "dist": 1, "pace_s": 274, "dur_s": 274}, {"km_start": 15, "km_end": 16, "dist": 1, "pace_s": 274, "dur_s": 274}, {"km_start": 16, "km_end": 17, "dist": 1, "pace_s": 274, "dur_s": 274}, {"km_start": 17, "km_end": 18, "dist": 1, "pace_s": 274, "dur_s": 274}, {"km_start": 18, "km_end": 19, "dist": 1, "pace_s": 274, "dur_s": 274}, {"km_start": 19, "km_end": 20, "dist": 1, "pace_s": 274, "dur_s": 274}, {"km_start": 20, "km_end": 21, "dist": 1, "pace_s": 274, "dur_s": 274}, {"km_start": 21, "km_end": 22, "dist": 1, "pace_s": 274, "dur_s": 274}, {"km_start": 22, "km_end": 23, "dist": 1, "pace_s": 274, "dur_s": 274}, {"km_start": 23, "km_end": 24, "dist": 1, "pace_s": 274, "dur_s": 274}, {"km_start": 24, "km_end": 25, "dist": 1, "pace_s": 274, "dur_s": 274}, {"km_start": 25, "km_end": 26, "dist": 1, "pace_s": 274, "dur_s": 274}, {"km_start": 26, "km_end": 27, "dist": 1, "pace_s": 274, "dur_s": 274}, {"km_start": 27, "km_end": 28, "dist": 1, "pace_s": 274, "dur_s": 274}, {"km_start": 28, "km_end": 29, "dist": 1, "pace_s": 274, "dur_s": 274}, {"km_start": 29, "km_end": 30, "dist": 1, "pace_s": 274, "dur_s": 274}, {"km_start": 30, "km_end": 31, "dist": 1, "pace_s": 274, "dur_s": 274}, {"km_start": 31, "km_end": 32, "dist": 1, "pace_s": 274, "dur_s": 274}, {"km_start": 32, "km_end": 33, "dist": 1, "pace_s": 274, "dur_s": 274}, {"km_start": 33, "km_end": 34, "dist": 1, "pace_s": 274, "dur_s": 274}, {"km_start": 34, "km_end": 35, "dist": 1, "pace_s": 274, "dur_s": 274}, {"km_start": 35, "km_end": 36, "dist": 1, "pace_s": 272, "dur_s": 272}, {"km_start": 36, "km_end": 37, "dist": 1, "pace_s": 272, "dur_s": 272}, {"km_start": 37, "km_end": 38, "dist": 1, "pace_s": 272, "dur_s": 272}, {"km_start": 38, "km_end": 39, "dist": 1, "pace_s": 272, "dur_s": 272}, {"km_start": 39, "km_end": 40, "dist": 1, "pace_s": 272, "dur_s": 272}, {"km_start": 40, "km_end": 41, "dist": 1, "pace_s": 272, "dur_s": 272}, {"km_start": 41, "km_end": 42, "dist": 1, "pace_s": 272, "dur_s": 272}, {"km_start": 42, "km_end": 42.195, "dist": 0.19500000000000028, "pace_s": 272, "dur_s": 53.0}], "total_s": 11562.0, "total_fmt": "3:12:42", "avg_pace": "4:34"}, "plan_c": {"splits": [{"km_start": 0, "km_end": 1, "dist": 1, "pace_s": 279.5, "dur_s": 279.5}, {"km_start": 1, "km_end": 2, "dist": 1, "pace_s": 279.5, "dur_s": 279.5}, {"km_start": 2, "km_end": 3, "dist": 1, "pace_s": 279.5, "dur_s": 279.5}, {"km_start": 3, "km_end": 4, "dist": 1, "pace_s": 279.5, "dur_s": 279.5}, {"km_start": 4, "km_end": 5, "dist": 1, "pace_s": 279.5, "dur_s": 279.5}, {"km_start": 5, "km_end": 6, "dist": 1, "pace_s": 279.5, "dur_s": 279.5}, {"km_start": 6, "km_end": 7, "dist": 1, "pace_s": 279.5, "dur_s": 279.5}, {"km_start": 7, "km_end": 8, "dist": 1, "pace_s": 279.5, "dur_s": 279.5}, {"km_start": 8, "km_end": 9, "dist": 1, "pace_s": 279.5, "dur_s": 279.5}, {"km_start": 9, "km_end": 10, "dist": 1, "pace_s": 279.5, "dur_s": 279.5}, {"km_start": 10, "km_end": 11, "dist": 1, "pace_s": 278, "dur_s": 278}, {"km_start": 11, "km_end": 12, "dist": 1, "pace_s": 278, "dur_s": 278}, {"km_start": 12, "km_end": 13, "dist": 1, "pace_s": 278, "dur_s": 278}, {"km_start": 13, "km_end": 14, "dist": 1, "pace_s": 278, "dur_s": 278}, {"km_start": 14, "km_end": 15, "dist": 1, "pace_s": 278, "dur_s": 278}, {"km_start": 15, "km_end": 16, "dist": 1, "pace_s": 278, "dur_s": 278}, {"km_start": 16, "km_end": 17, "dist": 1, "pace_s": 278, "dur_s": 278}, {"km_start": 17, "km_end": 18, "dist": 1, "pace_s": 278, "dur_s": 278}, {"km_start": 18, "km_end": 19, "dist": 1, "pace_s": 278, "dur_s": 278}, {"km_start": 19, "km_end": 20, "dist": 1, "pace_s": 278, "dur_s": 278}, {"km_start": 20, "km_end": 21, "dist": 1, "pace_s": 278, "dur_s": 278}, {"km_start": 21, "km_end": 22, "dist": 1, "pace_s": 278, "dur_s": 278}, {"km_start": 22, "km_end": 23, "dist": 1, "pace_s": 278, "dur_s": 278}, {"km_start": 23, "km_end": 24, "dist": 1, "pace_s": 278, "dur_s": 278}, {"km_start": 24, "km_end": 25, "dist": 1, "pace_s": 278, "dur_s": 278}, {"km_start": 25, "km_end": 26, "dist": 1, "pace_s": 278, "dur_s": 278}, {"km_start": 26, "km_end": 27, "dist": 1, "pace_s": 278, "dur_s": 278}, {"km_start": 27, "km_end": 28, "dist": 1, "pace_s": 278, "dur_s": 278}, {"km_start": 28, "km_end": 29, "dist": 1, "pace_s": 278, "dur_s": 278}, {"km_start": 29, "km_end": 30, "dist": 1, "pace_s": 278, "dur_s": 278}, {"km_start": 30, "km_end": 31, "dist": 1, "pace_s": 278, "dur_s": 278}, {"km_start": 31, "km_end": 32, "dist": 1, "pace_s": 278, "dur_s": 278}, {"km_start": 32, "km_end": 33, "dist": 1, "pace_s": 278, "dur_s": 278}, {"km_start": 33, "km_end": 34, "dist": 1, "pace_s": 278, "dur_s": 278}, {"km_start": 34, "km_end": 35, "dist": 1, "pace_s": 278, "dur_s": 278}, {"km_start": 35, "km_end": 36, "dist": 1, "pace_s": 276, "dur_s": 276}, {"km_start": 36, "km_end": 37, "dist": 1, "pace_s": 276, "dur_s": 276}, {"km_start": 37, "km_end": 38, "dist": 1, "pace_s": 276, "dur_s": 276}, {"km_start": 38, "km_end": 39, "dist": 1, "pace_s": 276, "dur_s": 276}, {"km_start": 39, "km_end": 40, "dist": 1, "pace_s": 276, "dur_s": 276}, {"km_start": 40, "km_end": 41, "dist": 1, "pace_s": 276, "dur_s": 276}, {"km_start": 41, "km_end": 42, "dist": 1, "pace_s": 276, "dur_s": 276}, {"km_start": 42, "km_end": 42.195, "dist": 0.19500000000000028, "pace_s": 276, "dur_s": 53.8}], "total_s": 11730.8, "total_fmt": "3:15:31", "avg_pace": "4:38"}, "labels": {"plan_a": "Plan A · sub 3:10", "plan_b": "Plan B · ~3:12", "plan_c": "Plan C · día malo"}, "thr_s": 257};
+const PLAN_KEYS=["plan_a","plan_b","plan_c"];
+let currentPlan="plan_a", currentGroup="km";
+const fmtPace=s=>{const m=Math.floor(s/60),sec=Math.round(s%60);return sec===60?`${m+1}:00`:`${m}:${String(sec).padStart(2,'0')}`};
+const fmtCum=s=>{s=Math.round(s);const h=Math.floor(s/3600),m=Math.floor((s%3600)/60),x=s%60;return h>0?`${h}:${String(m).padStart(2,'0')}:${String(x).padStart(2,'0')}`:`${m}:${String(x).padStart(2,'0')}`};
+const SEGS=[{start:0,end:10,label:"km 0-10 (salida y control)"},{start:10,end:21,label:"km 10-21 (hasta la media, Cabanyal)"},{start:21,end:30,label:"km 21-30 (plaza de Zaragoza → Poeta Querol)"},{start:30,end:35,label:"km 30-35 (tramo de decisión, Tres Cruces)"},{start:35,end:42.195,label:"km 35-42.2 (Porta del Mar → meta)"}];
+function agg(splits,b){const parts=splits.filter(r=>r.km_start>=b.start-1e-6&&r.km_end<=b.end+1e-6);const dist=parts.reduce((a,r)=>a+r.dist,0),dur=parts.reduce((a,r)=>a+r.dur_s,0);return{...b,dist,dur_s:dur,pace_s:dur/dist}}
+function groupBy5k(sp){const f=sp[sp.length-1].km_end,o=[];for(let s=0;s<f;s+=5)o.push(agg(sp,{start:s,end:Math.min(s+5,f)}));return o}
+function cumAt(sp,km){let t=0;sp.forEach(r=>{if(r.km_end<=km+1e-6)t+=r.dur_s;else if(r.km_start<km)t+=r.dur_s*(km-r.km_start)/r.dist});return t}
+function paceChart(){
+  const W=680,H=170,PL=40,PR=16,PT=14,PB=28,gw=W-PL-PR,gh=H-PT-PB,minP=262,maxP=285;
+  const x=km=>PL+km/42.195*gw,y=p=>PT+(p-minP)/(maxP-minP)*gh;
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block;overflow:visible" role="img" aria-label="Ritmo por km de los tres planes">`;
+  [265,270,275,280,285].forEach(p=>{s+=`<line x1="${PL}" y1="${y(p)}" x2="${W-PR}" y2="${y(p)}" stroke="var(--carbon-15)"/><text x="${PL-6}" y="${y(p)+3}" font-size="10" text-anchor="end" fill="var(--carbon-60)" font-family="Space Mono,monospace">${fmtPace(p)}</text>`});
+  [0,5,10,15,20,25,30,35,40].forEach(k=>{s+=`<text x="${x(k)}" y="${H-8}" font-size="10" text-anchor="middle" fill="var(--carbon-60)" font-family="Space Mono,monospace">${k}km</text>`});
+  const dash={plan_a:"",plan_b:"7 4",plan_c:"2 4"};
+  PLAN_KEYS.forEach(k=>{const sp=A[k].splits;let d="";sp.forEach((r,i)=>{d+=`${i?"L":"M"} ${x(r.km_start).toFixed(1)} ${y(r.pace_s).toFixed(1)} L ${x(r.km_end).toFixed(1)} ${y(r.pace_s).toFixed(1)} `});
+    const on=k===currentPlan;s+=`<path d="${d}" fill="none" stroke="var(--forest)" stroke-width="${on?3:1.6}" stroke-dasharray="${dash[k]}" opacity="${on?1:.45}"/>`});
+  return s+`</svg><div class="legend"><span>━ Plan A</span><span>╌ Plan B</span><span>··· Plan C</span><span>(arriba = más rápido)</span></div>`}
+function render(){
+  const plan=A[currentPlan],st=document.getElementById('stage');
+  const rowsData=currentGroup==="5k"?groupBy5k(plan.splits):currentGroup==="tramo"?SEGS.map(g=>agg(plan.splits,{...g,end:Math.min(g.end,42.195)})):plan.splits.map(r=>({start:r.km_start,end:r.km_end,dist:r.dist,dur_s:r.dur_s,pace_s:r.pace_s}));
+  const rows=rowsData.map(r=>{
+    const cum=plan.splits.filter(q=>q.km_end<=r.end+1e-6).reduce((a,q)=>a+q.dur_s,0);
+    const pct=Math.round(A.thr_s/r.pace_s*1000)/10;
+    const lab=currentGroup==="tramo"?r.label:`${r.start}–${Number.isInteger(r.end)?r.end:r.end.toFixed(1)}`;
+    return `<tr><td class="num">${lab}</td><td><span class="grade-tag grade-flat">${pct.toFixed(1)}% umbral</span></td><td class="num">${fmtPace(r.pace_s)}/km</td><td class="num">${fmtCum(cum)}</td></tr>`}).join('');
+  const marks=[5,10,15,20,21.0975,25,30,35,40,42.195];
+  const cmp=marks.map(k=>`<tr class="${k===21.0975||k===42.195?'hl':''}"><td class="num">${k===21.0975?'Media (21.1)':k===42.195?'Meta':k+' km'}</td>${PLAN_KEYS.map(p=>`<td class="num">${fmtCum(cumAt(A[p].splits,k))}</td>`).join('')}</tr>`).join('');
+  st.innerHTML=`
+  <div class="head-card"><div class="hc-top"><div><div class="hc-name">${A.name}</div><div class="hc-role">${A.race_role}</div></div>
+   <div class="planpick">${PLAN_KEYS.map(k=>`<button class="pbtn ${currentPlan===k?'active':''}" data-plan="${k}">Plan ${k.slice(-1).toUpperCase()}</button>`).join('')}</div></div>
+   <div class="kpis" style="grid-template-columns:1fr 1fr 1fr">
+    <div class="kcell"><div class="l">Final</div><div class="v">${plan.total_fmt}</div><div class="s">${A.labels[currentPlan]}</div></div>
+    <div class="kcell"><div class="l">Ritmo medio</div><div class="v">${plan.avg_pace}</div><div class="s">/km</div></div>
+    <div class="kcell"><div class="l">Media maratón</div><div class="v">${fmtCum(cumAt(plan.splits,21.0975))}</div><div class="s">paso km 21.1</div></div>
+   </div></div>
+  <div class="elevwrap"><span class="ey">Ritmo por km — los tres planes</span>${paceChart()}</div>
+  <div class="tblwrap"><div class="tbl-toolbar"><span class="ey">Pasos clave</span></div>
+   <table class="cmp"><thead><tr><th>Punto</th><th>Plan A</th><th>Plan B</th><th>Plan C</th></tr></thead><tbody>${cmp}</tbody></table></div>
+  <div class="tblwrap" style="margin-top:16px"><div class="tbl-toolbar"><span class="ey">Splits · Plan ${currentPlan.slice(-1).toUpperCase()}</span>
+   <div class="planpick sm"><button class="pbtn ${currentGroup==='km'?'active':''}" data-group="km">Por km</button><button class="pbtn ${currentGroup==='5k'?'active':''}" data-group="5k">Cada 5K</button><button class="pbtn ${currentGroup==='tramo'?'active':''}" data-group="tramo">Por tramo</button></div></div>
+   <table><thead><tr><th>${currentGroup==='tramo'?'Tramo':'Km'}</th><th>Intensidad</th><th>Ritmo</th><th>Acumulado</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  st.querySelectorAll('[data-plan]').forEach(b=>b.onclick=()=>{currentPlan=b.dataset.plan;render()});
+  st.querySelectorAll('[data-group]').forEach(b=>b.onclick=()=>{currentGroup=b.dataset.group;render()});
+}
+render();
+</script></body></html>
