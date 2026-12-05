@@ -142,7 +142,7 @@ function render(){
     const cum=plan.splits.filter(q=>q.km_end<=r.end+1e-6).reduce((a,q)=>a+q.dur_s,0);
     const pct=Math.round(A.thr_s/r.pace_s*1000)/10;
     const lab=currentGroup==="tramo"?r.label:`${r.start}–${Number.isInteger(r.end)?r.end:r.end.toFixed(1)}`;
-    return `<tr><td class="num">${lab}</td><td><span class="grade-tag grade-flat">${pct.toFixed(1)}% umbral</span></td><td class="num">${fmtPace(r.pace_s)}/km</td><td class="num">${fmtCum(cum)}</td></tr>`}).join('');
+    return `<tr><td class="num">${lab}</td><td><span class="grade-tag grade-flat">${pct.toFixed(1)}% umbral</span></td><td class="num">${fmtPace(r.pace_s)}/km</td><td class="num">${fmtCum(r.dur_s)}</td><td class="num">${fmtCum(cum)}</td></tr>`}).join('');
   const marks=[5,10,15,20,21.0975,25,30,35,40,42.195];
   const cmp=marks.map(k=>`<tr class="${k===21.0975||k===42.195?'hl':''}"><td class="num">${k===21.0975?'Media (21.1)':k===42.195?'Meta':k+' km'}</td>${PLAN_KEYS.map(p=>`<td class="num">${fmtCum(cumAt(A[p].splits,k))}</td>`).join('')}</tr>`).join('');
   st.innerHTML=`
@@ -158,7 +158,7 @@ function render(){
    <table class="cmp"><thead><tr><th>Punto</th><th>Plan A</th><th>Plan B</th><th>Plan C</th></tr></thead><tbody>${cmp}</tbody></table></div>
   <div class="tblwrap" style="margin-top:16px"><div class="tbl-toolbar"><span class="ey">Splits · Plan ${currentPlan.slice(-1).toUpperCase()}</span>
    <div class="planpick sm"><button class="pbtn ${currentGroup==='km'?'active':''}" data-group="km">Por km</button><button class="pbtn ${currentGroup==='5k'?'active':''}" data-group="5k">Cada 5K</button><button class="pbtn ${currentGroup==='tramo'?'active':''}" data-group="tramo">Por tramo</button></div></div>
-   <table><thead><tr><th>${currentGroup==='tramo'?'Tramo':'Km'}</th><th>Intensidad</th><th>Ritmo</th><th>Acumulado</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+   <table><thead><tr><th>${currentGroup==='tramo'?'Tramo':'Km'}</th><th>Intensidad</th><th>Ritmo</th><th>Tiempo</th><th>Acumulado</th></tr></thead><tbody>${rows}</tbody></table></div>`;
   st.querySelectorAll('[data-plan]').forEach(b=>b.onclick=()=>{currentPlan=b.dataset.plan;render()});
   st.querySelectorAll('[data-group]').forEach(b=>b.onclick=()=>{currentGroup=b.dataset.group;render()});
 }
